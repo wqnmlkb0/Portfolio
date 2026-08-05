@@ -1,0 +1,49 @@
+.agent-flow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 13px 16px;
+  border: 1px solid #ddd8ff;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #f3f1ff, #fff);
+}
+
+.agent-flow > div {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+}
+
+.agent-flow > div > svg { width: 19px; color: var(--primary); }
+.agent-flow span b, .agent-flow span small { display: block; }
+.agent-flow span b { font-size: 11px; }
+.agent-flow span small { margin-top: 3px; color: #7a8493; font-size: 9px; }
+.agent-flow > i { color: #a79fea; font-style: normal; }
+
+.prompt-card {
+  display: grid;
+  gap: 4px;
+  margin: 13px 0;
+  padding: 11px;
+  border: 1px solid #e4e0ff;
+  border-radius: 9px;
+  background: #f8f7ff;
+}
+
+.prompt-card span { color: #6554e8; font-size: 9px; font-weight: 800; letter-spacing: .04em; }
+.prompt-card p { margin: 0 0 6px; color: #5d6675; font-size: 10px; line-height: 1.55; }
+.prompt-card p:last-child { margin-bottom: 0; }
+.prompt-card > small { color: #7b729c; font-size: 9px; line-height: 1.5; }
+.loop-badge { padding: 4px 7px; border-radius: 99px; background: #e9f8f2; color: #147653; font-size: 9px; font-weight: 750; }
+
+.codex-audit { margin: 10px 0; padding: 11px; border: 1px solid #cce8dd; border-radius: 9px; background: #f1faf6; }
+.codex-audit > div { display: flex; align-items: center; gap: 7px; color: #147653; font-size: 11px; }
+.codex-audit p { margin: 7px 0 0; color: #4f675e; font-size: 10px; line-height: 1.55; }
+
+@media (max-width: 720px) {
+  .agent-flow { align-items: stretch; display: grid; grid-template-columns: 1fr 1fr; }
+  .agent-flow > i { display: none; }
+}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="抽象三维视觉背景">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#050608"/>
+      <stop offset=".55" stop-color="#12161d"/>
+      <stop offset="1" stop-color="#07080a"/>
+    </linearGradient>
+    <radialGradient id="r1" cx=".76" cy=".3" r=".46">
+      <stop stop-color="#d7372f" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#d7372f" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#d7372f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="r2" cx=".58" cy=".62" r=".42">
+      <stop stop-color="#7cd7d2" stop-opacity=".36"/>
+      <stop offset=".56" stop-color="#7cd7d2" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#7cd7d2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#r1)"/>
+  <rect width="1920" height="1080" fill="url(#r2)"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".13">
+    <path d="M1085 110 1660 320 1388 870 812 660Z"/>
+    <path d="M1180 205 1506 326 1350 670 1023 548Z"/>
+    <path d="M650 365 1080 520 880 928 452 772Z"/>
+    <path d="M100 885C415 688 702 706 960 940c264-224 555-255 874-95"/>
+  </g>
+  <g fill="#fff" fill-opacity=".08">
+    <circle cx="1180" cy="300" r="7"/>
+    <circle cx="1450" cy="625" r="5"/>
+    <circle cx="725" cy="600" r="6"/>
+    <circle cx="502" cy="762" r="5"/>
+  </g>
+</svg>

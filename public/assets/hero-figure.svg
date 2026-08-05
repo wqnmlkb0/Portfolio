@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 860" role="img" aria-label="AI三维视觉人物光环">
+  <defs>
+    <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ebf8f8"/>
+      <stop offset=".28" stop-color="#5e747d"/>
+      <stop offset=".72" stop-color="#111821"/>
+      <stop offset="1" stop-color="#05070a"/>
+    </linearGradient>
+    <linearGradient id="ring" x1=".1" y1=".2" x2=".9" y2=".85">
+      <stop stop-color="#f2ffff"/>
+      <stop offset=".42" stop-color="#7ce9ee"/>
+      <stop offset=".7" stop-color="#2ba2b2"/>
+      <stop offset="1" stop-color="#e9ffff"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g fill="none" stroke="url(#ring)" stroke-width="22" filter="url(#glow)" opacity=".92">
+    <ellipse cx="394" cy="374" rx="174" ry="292" transform="rotate(3 394 374)"/>
+  </g>
+  <g opacity=".38" fill="none" stroke="#dfffff" stroke-width="2">
+    <path d="M184 701c104 34 260 34 376 0"/>
+    <path d="M216 735c92 26 218 25 316 0"/>
+  </g>
+  <g transform="translate(246 164)">
+    <path fill="#0b1118" d="M83 132c-41 23-61 71-53 130l22 170h171l18-165c8-74-25-124-81-139z"/>
+    <path fill="url(#suit)" d="M91 134c-27 35-31 125-20 199l14 86h106l17-92c14-79 4-154-43-194-29 14-52 14-74 1z"/>
+    <path fill="#05070a" d="M95 410h44l-14 226H72zm69 0h45l34 226h-53z"/>
+    <path fill="#080b10" d="M67 209 17 316l35 22 50-94zm154 0 72 100-31 31-70-86z"/>
+    <path fill="#101a24" d="M72 636h64v38H49c3-21 11-32 23-38zm113 0h64c15 5 24 17 26 38h-86z"/>
+    <circle cx="128" cy="72" r="66" fill="#071019" stroke="#dfffff" stroke-opacity=".55" stroke-width="5"/>
+    <path fill="#dfffff" fill-opacity=".18" d="M86 45c23-34 78-32 104 2-31-11-68-7-104-2z"/>
+    <circle cx="164" cy="73" r="17" fill="#e8ffff" fill-opacity=".85"/>
+    <circle cx="166" cy="73" r="9" fill="#111820"/>
+    <path fill="none" stroke="#e8ffff" stroke-opacity=".42" stroke-width="3" d="M74 83c23 33 73 45 113 22"/>
+  </g>
+  <g fill="#dfffff" opacity=".52">
+    <rect x="118" y="356" width="52" height="5"/>
+    <rect x="526" y="448" width="64" height="5"/>
+    <rect x="482" y="516" width="42" height="4"/>
+  </g>
+</svg>

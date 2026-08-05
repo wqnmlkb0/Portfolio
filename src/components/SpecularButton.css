@@ -1,0 +1,62 @@
+.specular-button {
+  --sb-radius: 16px;
+  --sb-line-color: #ffffff;
+  --sb-base-color: rgba(255, 255, 255, 0.22);
+  --sb-intensity: 0.9;
+  --sb-tint: rgba(255, 255, 255, 0.03);
+  --sb-x: 50%;
+  --sb-y: 0%;
+
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--sb-radius);
+  background: var(--sb-tint);
+  cursor: pointer;
+}
+
+.specular-button::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0.58;
+  background:
+    radial-gradient(
+      circle at var(--sb-x) var(--sb-y),
+      color-mix(in srgb, var(--sb-line-color) calc(var(--sb-intensity) * 100%), transparent) 0,
+      rgba(125, 246, 255, 0.42) 13%,
+      transparent 36%
+    ),
+    linear-gradient(135deg, var(--sb-base-color), rgba(255, 255, 255, 0.04) 34%, rgba(255, 255, 255, 0.2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 180ms ease, filter 180ms ease;
+}
+
+.specular-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at var(--sb-x) var(--sb-y), rgba(255, 255, 255, 0.16), transparent 28%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.74));
+  opacity: 0.92;
+  transition: opacity 180ms ease;
+}
+
+.specular-button:hover::before {
+  opacity: 1;
+  filter: drop-shadow(0 0 18px rgba(125, 246, 255, 0.2));
+}
+
+.specular-button:focus-visible {
+  outline: 2px solid rgba(125, 246, 255, 0.8);
+  outline-offset: 4px;
+}

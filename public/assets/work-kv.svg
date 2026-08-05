@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-label="AI品牌主视觉作品占位图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10131a"/><stop offset="1" stop-color="#050608"/></linearGradient>
+    <radialGradient id="a" cx=".72" cy=".28" r=".45"><stop stop-color="#d7372f"/><stop offset="1" stop-color="#d7372f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <rect width="900" height="1200" fill="url(#a)" opacity=".68"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".18">
+    <path d="M177 814 560 156l184 726z"/>
+    <path d="M238 822 586 285l98 524z"/>
+    <path d="M78 306h744M126 428h650M174 550h554"/>
+  </g>
+  <text x="62" y="1030" fill="#f6f4ef" font-family="Arial, sans-serif" font-size="72" font-weight="700">AI KV</text>
+</svg>
