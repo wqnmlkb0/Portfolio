@@ -2069,7 +2069,7 @@ h2 {
   }
 
   .video-rail {
-    --card-width: clamp(220px, 72vw, 300px);
+    --card-width: clamp(190px, 64vw, 270px);
     --rail-gap: 12px;
   }
 

@@ -546,6 +546,9 @@ function App() {
     setRailPosition(nextValue);
   };
 
+  const canPauseRailOnHover = () =>
+    typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
   useEffect(() => {
     const updateNavState = () => {
       setIsNavFloating(window.scrollY > 8);
@@ -602,7 +605,7 @@ function App() {
     let frameId;
     let lastTime = performance.now();
     const isMobileRail = window.matchMedia("(max-width: 640px)").matches;
-    const speed = 100 / (isMobileRail ? 42 : 96);
+    const speed = 100 / (isMobileRail ? 18 : 96);
 
     const moveRail = (time) => {
       const delta = (time - lastTime) / 1000;
@@ -877,8 +880,12 @@ function App() {
             className={`video-rail${isRailManual ? " is-manual" : ""}`}
             aria-label="全部视频作品自动循环列表"
             style={{ "--rail-offset": `${railProgress / 2}%` }}
-            onMouseEnter={() => setIsRailHovered(true)}
-            onMouseLeave={() => setIsRailHovered(false)}
+            onMouseEnter={() => {
+              if (canPauseRailOnHover()) setIsRailHovered(true);
+            }}
+            onMouseLeave={() => {
+              if (canPauseRailOnHover()) setIsRailHovered(false);
+            }}
           >
             <div className="video-rail-track" ref={railTrackRef}>
               <div className="video-rail-sequence">
