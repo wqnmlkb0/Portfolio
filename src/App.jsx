@@ -237,9 +237,18 @@ const projectCases = [
       "负责业务方与供应商对接，持续把控AI内容生产供应商的视频制作质量，提出优化意见，跟进内容产出数据和项目落地效果。",
     stats: ["30家电商店铺", "20家抖音店铺/账号", "直播切片约200+条/周"],
     videos: [
-      "/portfolio/cases/ecommerce-platform-1.mp4",
-      "/portfolio/cases/ecommerce-platform-2.mp4",
-      "/portfolio/cases/ecommerce-platform-3.mp4",
+      {
+        src: "/portfolio/cases/ecommerce-platform-1.mp4",
+        poster: "/portfolio/covers/ai8.png",
+      },
+      {
+        src: "/portfolio/cases/ecommerce-platform-2.mp4",
+        poster: "/portfolio/covers/ai9.png",
+      },
+      {
+        src: "/portfolio/cases/ecommerce-platform-3.mp4",
+        poster: "/portfolio/covers/ai10.png",
+      },
     ],
   },
 ];
@@ -443,7 +452,7 @@ function scrollToSection(id) {
 
 function VideoThumb({ video, index, onOpen, compact = false, clone = false }) {
   const videoRef = useRef(null);
-  const isPriorityImage = !clone && !compact && index < 6;
+  const isPriorityImage = !clone && (compact || index < 6);
   const shouldPrimePreview = !clone && !compact && index < 4;
 
   const preview = () => {
@@ -1058,7 +1067,7 @@ function App() {
               <div className="collection-grid image-collection-grid">
                 {visualCategoryWorks.map((item) => (
                   <button className="image-work-card" key={item.image} onClick={() => setActiveImage(item)}>
-                    <img src={item.image} alt={item.title} loading="lazy" />
+                    <img src={item.image} alt={item.title} loading="eager" />
                     <span>{item.type}</span>
                     <strong>{item.title}</strong>
                   </button>
@@ -1143,7 +1152,7 @@ function App() {
                     {item.images ? (
                       <div className="workflow-gallery">
                         {item.images.map((src) => (
-                          <img key={src} src={src} alt={`${item.title} 展示图`} loading="lazy" />
+                          <img key={src} src={src} alt={`${item.title} 展示图`} loading="eager" />
                         ))}
                       </div>
                     ) : item.textMode === "tags" ? (
@@ -1197,11 +1206,19 @@ function App() {
                         ))}
                       </div>
                     </div>
-                    {item.image && <img src={item.image} alt={`${item.title} 项目设备`} />}
+                    {item.image && <img src={item.image} alt={`${item.title} 项目设备`} loading="eager" />}
                     {item.videos && (
                       <div className="case-videos">
-                        {item.videos.map((src, index) => (
-                          <video key={src} src={src} controls preload="metadata" aria-label={`AI内容生产平台展示视频 ${index + 1}`} />
+                        {item.videos.map((video, index) => (
+                          <video
+                            key={video.src}
+                            src={video.src}
+                            poster={video.poster}
+                            controls
+                            preload="metadata"
+                            playsInline
+                            aria-label={`AI内容生产平台展示视频 ${index + 1}`}
+                          />
                         ))}
                       </div>
                     )}
@@ -1244,7 +1261,7 @@ function App() {
                         <div className="digital-human-gallery">
                           {item.media.map((media) => (
                             <figure className={media.wide ? "is-wide" : ""} key={media.src}>
-                              <img src={media.src} alt={`${item.title} - ${media.label}`} loading="lazy" />
+                              <img src={media.src} alt={`${item.title} - ${media.label}`} loading="eager" />
                               <figcaption>{media.label}</figcaption>
                             </figure>
                           ))}

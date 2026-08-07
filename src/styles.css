@@ -2073,6 +2073,11 @@ h2 {
     --rail-gap: 12px;
   }
 
+  .video-rail:not(.is-manual) .video-rail-track {
+    animation: video-marquee 18s linear infinite;
+    transform: none !important;
+  }
+
   .video-card {
     min-height: 0;
   }
@@ -2145,12 +2150,34 @@ h2 {
     will-change: auto;
   }
 
+  .collection-grid .video-card.is-compact img {
+    opacity: 0.86;
+  }
+
   .collection-head,
   .detail-copy,
   .case-head,
   .case-list,
   .case-card {
     padding: 26px;
+  }
+
+  .case-card,
+  .case-card:has(.case-videos),
+  .workflow-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow: hidden;
+  }
+
+  .case-card > img {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    opacity: 0.92;
   }
 
   .case-videos,
