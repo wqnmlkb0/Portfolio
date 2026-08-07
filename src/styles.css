@@ -2207,7 +2207,15 @@ h2 {
   }
 
   .image-work-card {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0)),
+      #07090d;
+  }
+
+  .image-work-card img {
+    object-fit: contain;
+    opacity: 0.94;
   }
 
   .workflow-gallery img {

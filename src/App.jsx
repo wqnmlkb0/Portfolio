@@ -239,15 +239,15 @@ const projectCases = [
     videos: [
       {
         src: "/portfolio/cases/ecommerce-platform-1.mp4",
-        poster: "/portfolio/covers/ai8.png",
+        poster: "/portfolio/cases/ecommerce-platform-1.jpg",
       },
       {
         src: "/portfolio/cases/ecommerce-platform-2.mp4",
-        poster: "/portfolio/covers/ai9.png",
+        poster: "/portfolio/cases/ecommerce-platform-2.jpg",
       },
       {
         src: "/portfolio/cases/ecommerce-platform-3.mp4",
-        poster: "/portfolio/covers/ai10.png",
+        poster: "/portfolio/cases/ecommerce-platform-3.jpg",
       },
     ],
   },
@@ -395,7 +395,7 @@ const digitalHumanCases = [
     media: [
       {
         src: "/portfolio/digital-human/conference-site-1.png",
-        label: "维康大会现场画面",
+        label: "雏鹰培训大会现场画面",
       },
       {
         src: "/portfolio/digital-human/conference-site-2.png",
@@ -641,7 +641,7 @@ function App() {
     let frameId;
     let lastTime = performance.now();
     const isMobileRail = window.matchMedia("(max-width: 640px)").matches;
-    const speed = 100 / (isMobileRail ? 18 : 96);
+    const speed = 100 / (isMobileRail ? 64 : 96);
 
     const moveRail = (time) => {
       const delta = (time - lastTime) / 1000;
