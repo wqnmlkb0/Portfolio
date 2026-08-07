@@ -1171,6 +1171,7 @@ h2 {
 
 .image-work-card {
   position: relative;
+  aspect-ratio: 16 / 10;
   min-height: 260px;
   overflow: hidden;
   display: block;
@@ -1201,6 +1202,7 @@ h2 {
   height: 100%;
   position: absolute;
   inset: 0;
+  display: block;
   object-fit: cover;
   opacity: 0.88;
   transition: transform 420ms ease;
@@ -1527,6 +1529,7 @@ h2 {
 
 .digital-human-gallery figure {
   position: relative;
+  aspect-ratio: 3 / 4;
   min-height: 0;
   margin: 0;
   overflow: hidden;
@@ -1537,11 +1540,12 @@ h2 {
 
 .digital-human-gallery figure.is-wide {
   grid-column: span 2;
+  aspect-ratio: 16 / 9;
 }
 
 .digital-human-gallery img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  height: 100%;
   display: block;
   object-fit: cover;
   object-position: top center;
@@ -1554,7 +1558,7 @@ h2 {
 
 .digital-human-card:first-child .digital-human-gallery img,
 .digital-human-gallery figure.is-wide img {
-  aspect-ratio: 16 / 9;
+  height: 100%;
 }
 
 .digital-human-gallery figcaption {
@@ -2071,11 +2075,20 @@ h2 {
   .video-rail {
     --card-width: clamp(190px, 64vw, 270px);
     --rail-gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
-  .video-rail:not(.is-manual) .video-rail-track {
-    animation: video-marquee 18s linear infinite;
+  .video-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .video-rail .video-rail-track {
     transform: none !important;
+    will-change: auto;
   }
 
   .video-card {
@@ -2185,6 +2198,32 @@ h2 {
   .digital-human-card:first-child .digital-human-gallery,
   .workflow-gallery {
     grid-template-columns: 1fr;
+  }
+
+  .image-work-card,
+  .workflow-gallery img,
+  .digital-human-gallery figure {
+    min-height: 0;
+  }
+
+  .image-work-card {
+    aspect-ratio: 16 / 10;
+  }
+
+  .workflow-gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    background: #f3f4f5;
+  }
+
+  .digital-human-gallery figure {
+    aspect-ratio: 16 / 10;
+  }
+
+  .digital-human-card:nth-child(2) .digital-human-gallery figure:not(.is-wide) {
+    aspect-ratio: 3 / 4;
   }
 
   .workflow-steps {

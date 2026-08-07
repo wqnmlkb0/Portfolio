@@ -523,6 +523,7 @@ function App() {
   const railTrackRef = useRef(null);
   const railSliderRef = useRef(null);
   const railProgressRef = useRef(0);
+  const isRailAutoScrollRef = useRef(false);
   const appRootRef = useRef(null);
   const heroVideo = videos.find((video) => video.id === "animation-1") ?? videos[0];
   const categoryVideos = activeCategory ? videos.filter((video) => video.group === activeCategory) : [];
@@ -531,11 +532,24 @@ function App() {
   const setRailPosition = (value) => {
     const nextValue = ((value % 100) + 100) % 100;
     const offset = `${nextValue / 2}%`;
+    const isMobileRail =
+      typeof window !== "undefined" && window.matchMedia("(max-width: 640px)").matches;
+
     railProgressRef.current = nextValue;
     railElementRef.current?.style.setProperty("--rail-offset", offset);
 
-    if (railTrackRef.current) {
+    if (railTrackRef.current && !isMobileRail) {
       railTrackRef.current.style.transform = `translate3d(-${offset}, 0, 0)`;
+    }
+
+    if (railElementRef.current && isMobileRail) {
+      railTrackRef.current?.style.removeProperty("transform");
+      const maxLoopScroll = Math.max(railElementRef.current.scrollWidth / 2, 1);
+      isRailAutoScrollRef.current = true;
+      railElementRef.current.scrollLeft = maxLoopScroll * (nextValue / 100);
+      window.requestAnimationFrame(() => {
+        isRailAutoScrollRef.current = false;
+      });
     }
 
     if (railSliderRef.current) {
@@ -553,6 +567,19 @@ function App() {
     setIsRailManual(true);
     setRailProgress(nextValue);
     setRailPosition(nextValue);
+  };
+
+  const syncRailFromScroll = () => {
+    const rail = railElementRef.current;
+    if (!rail) return;
+    const maxLoopScroll = Math.max(rail.scrollWidth / 2, 1);
+    const nextValue = ((rail.scrollLeft % maxLoopScroll) / maxLoopScroll) * 100;
+    railProgressRef.current = nextValue;
+    setRailProgress(nextValue);
+
+    if (railSliderRef.current) {
+      railSliderRef.current.value = String(nextValue);
+    }
   };
 
   const canPauseRailOnHover = () =>
@@ -629,6 +656,29 @@ function App() {
       window.cancelAnimationFrame(frameId);
     };
   }, [isRailManual, isRailHovered, isRailVisible, isDocumentVisible]);
+
+  useEffect(() => {
+    const rail = railElementRef.current;
+    if (!rail || !window.matchMedia("(max-width: 640px)").matches) {
+      return undefined;
+    }
+
+    let scrollEndTimer;
+    const handleScroll = () => {
+      if (isRailAutoScrollRef.current) return;
+      setIsRailManual(true);
+      syncRailFromScroll();
+      window.clearTimeout(scrollEndTimer);
+      scrollEndTimer = window.setTimeout(releaseRailControl, 700);
+    };
+
+    rail.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.clearTimeout(scrollEndTimer);
+      rail.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   useEffect(() => {
     if (!isRailManual) {
