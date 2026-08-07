@@ -601,7 +601,8 @@ function App() {
 
     let frameId;
     let lastTime = performance.now();
-    const speed = 100 / 96;
+    const isMobileRail = window.matchMedia("(max-width: 640px)").matches;
+    const speed = 100 / (isMobileRail ? 42 : 96);
 
     const moveRail = (time) => {
       const delta = (time - lastTime) / 1000;
