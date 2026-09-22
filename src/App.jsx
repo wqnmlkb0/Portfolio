@@ -89,6 +89,7 @@ const videoTitleMap = {
     "喜之郎果冻",
     "校服宣传片",
     "飒美特夏季校服",
+    "极寒",
   ],
   game: [
     "游戏广告镜头 01",
@@ -125,7 +126,7 @@ function buildVideos(prefix, count, group, titlePrefix, coverPrefix = prefix) {
 
 const videos = [
   ...buildVideos("animation", 17, "tvc", "Commercial Motion"),
-  ...buildVideos("ai", 12, "social", "AIGC Social Film"),
+  ...buildVideos("ai", 13, "social", "AIGC Social Film"),
   ...buildVideos("game", 9, "game", "Game Campaign"),
 ];
 
