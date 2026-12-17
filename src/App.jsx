@@ -90,6 +90,11 @@ const videoTitleMap = {
     "校服宣传片",
     "飒美特夏季校服",
     "极寒",
+    "波司登·极寒（TVC）",
+    "波司登·泡芙（TVC）",
+    "短剧·润唇膏广告（工作流）",
+    "短剧·牙刷广告（工作流）",
+    "短剧·眼镜广告（工作流）",
   ],
   game: [
     "游戏广告镜头 01",
@@ -126,7 +131,7 @@ function buildVideos(prefix, count, group, titlePrefix, coverPrefix = prefix) {
 
 const videos = [
   ...buildVideos("animation", 17, "tvc", "Commercial Motion"),
-  ...buildVideos("ai", 13, "social", "AIGC Social Film"),
+  ...buildVideos("ai", videoTitleMap.ai.length, "social", "AIGC Social Film"),
   ...buildVideos("game", 9, "game", "Game Campaign"),
 ];
 
@@ -180,8 +185,8 @@ const visualWorks = [
     image: "/portfolio/covers/cover-workflow-comfyui.png",
     tag: "AI WORKFLOW",
     detail:
-      "围绕AIGC生产搭建提示词、图像生成、视频生成、审片反馈、素材归档和多Agent协作流程，让创意从单点产出变成可复用的生产系统。",
-    points: ["提示词库与风格规范", "批量视觉测试与筛选", "成片标准与交付流程"],
+      "通过两部短片，展示从剧本、选角、场景设定到分镜设计和成片审核的制作过程。",
+    points: ["AI短剧制作实录", "分镜与成片对照", "创作 Skill 拆解"],
   },
   {
     id: "cases",
@@ -189,263 +194,124 @@ const visualWorks = [
     image: "/portfolio/cases/wash-label-detector.png",
     tag: "PROJECT CASES",
     detail:
-      "用于展开重点项目的目标、周期、角色分工、风险处理和最终交付。这里后续可以补充更完整的项目复盘。",
-    points: ["需求拆解与排期", "跨团队推进", "交付节点与质量验收"],
+      "管理供应链 AI 质检项目，协调国内供应商为淘宝店铺制作商品短视频。",
+    points: ["洗唛质检单批 1 分钟内", "4 条产线运行", "淘宝商品视频"],
   },
   {
     id: "digital-human",
-    title: "数字人项目推进",
+    title: "数字人项目全流程管理与交付",
     image: "/portfolio/covers/cover-digital-human-site.png",
     tag: "DIGITAL HUMAN",
     detail:
-      "负责公司数字人相关内容的制作推进与资产沉淀，覆盖大会数字主持人、品牌传播数字人及全息数字人模块。",
-    points: ["数字人形象库 / 声音库 / 背景库沉淀", "AI形象生成与动作训练", "视频生成、合成与交付推进"],
+      "全程负责大会数字主持人与全息数字人制作，建立可复用的形象、声音、背景和动作资产。",
+    points: ["大会数字主持人", "全息数字人", "六组动作训练"],
   },
 ];
 
-const projectCases = [
-  {
-    title: "AI内销洗唛质检",
-    tag: "AI QUALITY INSPECTION",
-    image: "/portfolio/cases/wash-label-detector.png",
-    overview:
-      "针对服装洗唛人工质检效率低的问题，推动AI洗唛自动化质检系统建设，引入计算机视觉与AI识别能力，替代原有人工质检模式。",
-    goal:
-      "当前阶段聚焦内销洗唛自动化质检，目标实现文本、图标、颜色及复杂场景识别，单标签检测全链路压缩至90秒以内，整体识别准确率达到97%及以上，错误标签拦截率达到100%。",
-    role:
-      "作为项目落地主导角色，负责业务痛点梳理、需求拆解、供应商筛选、方案把控、合同后项目推进，以及硬件生产、软件开发和三方联调进度跟进。",
-    stats: ["90秒以内", "97%+ 准确率", "100% 错误拦截目标"],
-  },
-  {
-    title: "绒朵AI检测",
-    tag: "DOWN QUALITY AI",
-    overview:
-      "面向羽绒检测业务规模扩大后的产能瓶颈，推动基于工业相机与AI视觉识别的绒朵智能检测系统建设。",
-    goal:
-      "以AI替代人工完成相机指令下发、实时拍照、智能分类与自动计数统计，并将检测结果同步至企业SCM系统，打通质检与供应链数据链路。",
-    role:
-      "承担项目经理型职责，负责业务需求沟通、供应商方案把控、跨部门协同、关键节点推进和系统落地应用跟进。",
-    stats: ["2300批次业务背景", "75% 效率提升目标", "SCM数据链路打通"],
-  },
-  {
-    title: "AI内容生产平台",
-    tag: "AI CONTENT PLATFORM",
-    overview:
-      "通过AI技术实现视频等营销内容的规模化创作，缩短制作周期，支撑多平台、多账号的高频内容需求。",
-    goal:
-      "围绕电商和抖音两大核心场景，支持电商微详情覆盖、转化提升、抖音广告投放与直播引流，覆盖集团约30家电商线上店铺、约20家抖音线上店铺/账号和30个自播直播间。",
-    role:
-      "负责业务方与供应商对接，持续把控AI内容生产供应商的视频制作质量，提出优化意见，跟进内容产出数据和项目落地效果。",
-    stats: ["30家电商店铺", "20家抖音店铺/账号", "直播切片约200+条/周"],
-    videos: [
-      {
-        src: "/portfolio/cases/ecommerce-platform-1.mp4",
-        poster: "/portfolio/cases/ecommerce-platform-1.jpg",
-      },
-      {
-        src: "/portfolio/cases/ecommerce-platform-2.mp4",
-        poster: "/portfolio/cases/ecommerce-platform-2.jpg",
-      },
-      {
-        src: "/portfolio/cases/ecommerce-platform-3.mp4",
-        poster: "/portfolio/cases/ecommerce-platform-3.jpg",
-      },
-    ],
-  },
+const inspections = ["内销洗唛检测", "外销洗唛检测", "绒朵检测", "标识检测"];
+const poses = [
+  ["waiting", "待机"], ["open-hands", "双手展开"], ["small-open-hands", "小幅展开"],
+  ["right-emphasis", "右手强调"], ["right-invite", "右侧引导"], ["left-invite", "左侧引导"],
 ];
 
-const workflowCases = [
-  {
-    title: "图像内容生成工作流",
-    tag: "AI IMAGE CONTENT",
-    overview:
-      "围绕服装、电商与社媒素材的高频生产需求，把单次AI出图整理成可复用的图像生成流程，覆盖参考图整理、主体锁定、服装替换、背景替换和批量测试。",
-    role:
-      "沉淀的重点不是单张图，而是把不同业务场景拆成可重复调用的节点：校服上身效果图用于设计展示验证，冰洁服装/背景替换用于素材迭代测试，抖音批量背景用于投放方向筛选。",
-    stats: ["参考图整理", "主体锁定", "服装/背景替换", "批量测试", "业务场景复用"],
-    evidenceTitle: "已沉淀的内容",
-    evidence: [
-      {
-        label: "校服上身效果图",
-        text: "基于款式图和人像参考，快速生成超写实上身效果，用于设计展示和需求沟通。",
-      },
-      {
-        label: "冰洁服装替换测试",
-        text: "通过ComfyUI节点流程控制服装、姿态和背景替换，减少重复试错。",
-      },
-      {
-        label: "抖音批量背景测试",
-        text: "将同一主体延展到不同场景，快速筛选更适合短视频投放的视觉方向。",
-      },
-    ],
-    images: [
-      "/portfolio/workflow/ai-image-uniform.png",
-      "/portfolio/workflow/ai-image-bingjie.png",
-      "/portfolio/workflow/ai-image-douyin.png",
-    ],
-  },
-  {
-    title: "AIGC影片制片协同工作流",
-    tag: "MULTI-SKILL PIPELINE",
-    overview:
-      "把AIGC影片制作拆成多个专业角色，让导演、风格、角色、场景、分镜和镜头提示各自输出明确内容，减少前后环节互相打架的问题。",
-    role:
-      "这套协同流程用于把一个创意从故事方向推进到可执行镜头：先确定影片风格，再锁定角色和场景，随后拆分故事板，最后生成可用于视频模型的镜头提示词。",
-    stats: ["创意开发", "影片风格", "角色锁定", "场景设定", "故事板拆解", "镜头提示"],
-    evidenceTitle: "Skill分工与输出",
-    evidence: [
-      {
-        label: "总导演 / 导演",
-        text: "负责判断创意方向、故事节奏和整体取舍，避免后续生成偏离主题。",
-      },
-      {
-        label: "影片风格 / 角色 / 场景",
-        text: "分别沉淀风格圣经、角色设定和场景设定，保证画面语言前后一致。",
-      },
-      {
-        label: "分镜 / 故事板 / 镜头提示",
-        text: "把脚本拆成可执行镜头，再转成视频生成需要的镜头提示和动作节奏。",
-      },
-    ],
-    images: [
-      "/portfolio/workflow/skill-character.png",
-      "/portfolio/workflow/skill-director.png",
-      "/portfolio/workflow/skill-film-style.png",
-      "/portfolio/workflow/skill-comedy.png",
-      "/portfolio/workflow/skill-scene.png",
-      "/portfolio/workflow/skill-storyboard.png",
-    ],
-  },
-  {
-    title: "提示词与风格规范沉淀",
-    tag: "PROMPT SYSTEM",
-    overview:
-      "把反复验证有效的提示词写法、镜头表达和品牌风格描述整理成固定结构，后续做类似项目时可以直接复用和调整。",
-    role:
-      "实际制作时先确定画面目标，再把主体、场景、镜头、光影、风格和负面约束拆开写，避免提示词只靠感觉堆词。",
-    stats: ["提示词结构", "镜头表达", "风格关键词", "角色一致性", "负面约束"],
-    evidenceTitle: "可复用的提示词结构",
-    evidence: [
-      {
-        label: "画面目标",
-        text: "先写清楚这张图或这条视频要解决什么问题：展示款式、制造情绪、突出产品，还是用于投放测试。",
-      },
-      {
-        label: "镜头与风格",
-        text: "把景别、机位、运动方式、光影氛围、材质质感拆开描述，让画面更可控。",
-      },
-      {
-        label: "一致性约束",
-        text: "对角色、服装、Logo、背景和负面问题单独约束，方便多轮生成时保持统一。",
-      },
-    ],
-    textMode: "tags",
-    blocks: [
-      {
-        title: "镜头与画面语言",
-        items: ["景别", "机位", "镜头运动", "光影氛围", "画面节奏"],
-      },
-      {
-        title: "风格与品牌一致性",
-        items: ["品牌调性", "色彩倾向", "材质质感", "角色身份锁定", "场景连续性"],
-      },
-      {
-        title: "提示词编写方法",
-        items: ["主体描述", "场景设定", "风格关键词", "镜头提示", "负面提示"],
-      },
-    ],
-  },
-  {
-    title: "生产交付与复盘流程",
-    tag: "DELIVERY PIPELINE",
-    overview:
-      "把AIGC内容生产从一次性生成，整理成能够推进、反馈、迭代和交付的项目流程，让每一步都有明确产出。",
-    role:
-      "面对商业项目时，同步跟进需求确认、参考方向、生成测试、审核反馈、版本整理和成片归档，避免内容生产停留在零散试图阶段。",
-    stats: ["需求确认", "参考素材", "生成测试", "审核反馈", "版本迭代", "交付归档"],
-    evidenceTitle: "每个节点的实际产出",
-    evidence: [
-      {
-        label: "需求与参考包",
-        text: "整理业务目标、参考图、参考视频、品牌限制和交付规格，先对齐方向再开做。",
-      },
-      {
-        label: "测试与反馈表",
-        text: "记录生成方案、有效提示词、失败问题和修改意见，方便下一轮快速迭代。",
-      },
-      {
-        label: "版本与归档",
-        text: "按项目整理最终视频、封面、源素材和可复用经验，后续同类项目可以继续调用。",
-      },
-    ],
-    textMode: "steps",
-    steps: ["需求拆解", "参考素材准备", "AI内容生成", "审核反馈", "版本迭代", "成片交付", "项目复盘"],
-  },
-];
+function Milestones({ steps }) {
+  return <ol className="delivery-line">{steps.map(([title, copy], i) =>
+    <li key={title}><b><i>0{i + 1}</i>{title}</b><span>{copy}</span></li>
+  )}</ol>;
+}
 
-const digitalHumanCases = [
-  {
-    title: "大会数字主持人内容制作与资产沉淀",
-    tag: "DIGITAL HOST",
-    overview:
-      "从0到1牵头搭建公司大会数字主持人内容制作流程，调研可用平台与制作方式，并持续支持多场公司级大会、内部活动及品牌传播场景。",
-    role:
-      "负责数字主持人形象选择、声音匹配、口播视频生成、背景合成与成片交付，并沉淀主持人形象库、声音资产库和视频背景库，形成可复用的数字人大会内容资产。",
-    stats: ["从0到1搭建", "牵头制作交付", "形象 / 声音 / 背景资产库", "多场大会支持"],
-    mediaTitle: "大会现场应用",
-    media: [
-      {
-        src: "/portfolio/digital-human/conference-site-1.png",
-        label: "雏鹰培训大会现场画面",
-      },
-      {
-        src: "/portfolio/digital-human/conference-site-2.png",
-        label: "店长培训大会现场画面",
-      },
-    ],
-  },
-  {
-    title: "全息数字人内容模块搭建",
-    tag: "HOLOGRAPHIC AVATAR",
-    overview:
-      "通过AI生成数字人形象，并围绕等待、双手强调、右手强调等展示动作进行单动作训练，逐步形成可复用的专属数字人资产。",
-    role:
-      "模型训练完成后继续生成数字人视频，并结合展示场景进行后期合成，最终用于全息展示中的数字人内容模块。整体覆盖形象生成、动作训练、视频生成、合成落地与项目推进。",
-    stats: ["AI形象生成", "动作训练", "数字人视频生成", "全息展示合成"],
-    mediaTitle: "动作训练与生成流程",
-    media: [
-      {
-        src: "/portfolio/digital-human/pose-waiting.png",
-        label: "等待",
-      },
-      {
-        src: "/portfolio/digital-human/pose-open-hands.png",
-        label: "双手打开",
-      },
-      {
-        src: "/portfolio/digital-human/pose-small-open-hands.png",
-        label: "双手小幅度打开",
-      },
-      {
-        src: "/portfolio/digital-human/pose-right-emphasis.png",
-        label: "右手掌强调",
-      },
-      {
-        src: "/portfolio/digital-human/pose-right-invite.png",
-        label: "右手向右有请",
-      },
-      {
-        src: "/portfolio/digital-human/pose-left-invite.png",
-        label: "左手向左有请",
-      },
-      {
-        src: "/portfolio/digital-human/training-platform.png",
-        label: "训练平台界面",
-        wide: true,
-      },
-    ],
-  },
-];
+function ProjectShowcase({ work, close }) {
+  const digital = work.id === "digital-human";
+  const zoom = useRef(null);
+  const [photo, setPhoto] = useState(null);
+  function picture(src, label) {
+    return <button key={src} className="project-photo" onClick={() => {
+      setPhoto({src, label});
+      zoom.current.showModal();
+    }}>
+      <img src={src} alt={label} />
+      <span>{label} <ArrowUpRight size={15}/></span>
+    </button>;
+  }
+  return <div className="case-panel showcase" data-digital={digital}>
+    <header>
+      <div><span>{work.tag}</span><h3>{work.title}</h3></div>
+      <button onClick={close} aria-label="关闭"><X size={22}/></button>
+    </header>
+    {digital ? <>
+      <section>
+        <span>01　/　大会数字主持人</span>
+        <h4>全权负责数字主持人交付</h4>
+        <p>从平台选型到大会播出，我搭建了数字主持人的制作流程，为雏鹰培训大会和店长培训大会交付主持视频。</p>
+        <div className="event-pair">
+          {picture("/portfolio/digital-human/conference-site-1.png", "雏鹰培训大会")}
+          {picture("/portfolio/digital-human/conference-site-2.png", "店长培训大会")}
+        </div>
+        <Milestones steps={[
+          ["平台选型","比较制作方式，确定生成平台"],
+          ["形象与声音","为大会匹配主持人形象和音色"],
+          ["视频交付","生成口播，合成舞台背景"],
+          ["资产复用","建立形象库、声音库和背景库"],
+        ]}/>
+      </section>
+      <section>
+        <span>02　/　全息数字人</span>
+        <h4>一套形象，六组可复用动作</h4>
+        <p>我将讲解、强调和引导拆成单独的动作训练，再按展示脚本组合生成视频，完成全息画面的后期合成。</p>
+        <div className="pose-strip">
+          {poses.map(([key, label]) => picture("/portfolio/digital-human/pose-" + key + ".png", label))}
+        </div>
+        <details><summary>查看动作训练平台</summary>
+          {picture("/portfolio/digital-human/training-platform.png", "数字人动作训练与素材管理")}
+        </details>
+      </section>
+    </> : <>
+      <section>
+        <div className="inspection">
+          <div>
+            <span>01　/　供应链质检</span>
+            <h4>服装洗唛质检，单批用时缩短至 1 分钟内</h4>
+            <div className="project-numbers">
+              <div><strong>30</strong> 分钟<small>原单批用时</small></div>
+              <div><strong>1</strong> 分钟内<small>AI 单批用时</small></div>
+              <div><strong>4</strong> 条<small>稳定运行产线</small></div>
+            </div>
+            <h5>我负责的质检项目</h5>
+            <div className="scope-tags">{inspections.map(label => <b key={label}>{label}</b>)}</div>
+          </div>
+          {picture("/portfolio/cases/wash-label-detector.png","洗唛检测设备")}
+        </div>
+        <Milestones steps={[
+          ["需求与验收标准","和质检团队梳理误检样本，明确验收口径"],
+          ["供应商选型","比较识别方案，组织供应商测试"],
+          ["进度与联调","跟进硬件生产、软件开发和三方联调"],
+          ["交付验收","按约定标准验收，跟进产线运行"],
+        ]}/>
+      </section>
+      <section className="commerce">
+        <div>
+          <span>02　/　AI 内容生成平台</span>
+          <h4>为淘宝店铺制作商品短视频</h4>
+          <p>我对接电商团队与国内 AI 视频供应商，负责从需求确认到成片交付的质量管理。</p>
+          <ul><li>把商品卖点整理成制作要求</li><li>审看样片，反馈修改意见并复核成片</li><li>交付店铺视频，跟踪内容产出</li></ul>
+        </div>
+        <div className="store-reels">{[1,2,3].map(i =>
+          <video key={i} aria-label={"淘宝商品短视频示例 " + i} controls playsInline preload="none"
+            onPlay={e => e.currentTarget.parentElement.querySelectorAll("video").forEach(v => {
+              if (v !== e.currentTarget) v.pause();
+            })}
+            poster={"/portfolio/cases/ecommerce-platform-" + i + ".jpg"}
+            src={"/portfolio/cases/ecommerce-platform-" + i + ".mp4"}/>
+        )}</div>
+      </section>
+    </>}
+    <dialog ref={zoom} className="project-zoom" aria-label={photo?.label}
+      onClick={e => { if (e.target === zoom.current) zoom.current.close(); }}>
+      <button aria-label="关闭大图" onClick={() => zoom.current.close()}><X/></button>
+      {photo && <img src={photo.src} alt={photo.label}/>}
+    </dialog>
+  </div>;
+}
 
 function scrollToSection(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -509,10 +375,155 @@ function VideoThumb({ video, index, onOpen, compact = false, clone = false }) {
   );
 }
 
+const filmRoot = "/portfolio/workflow/film/";
+const stages = [
+  ["01", "剧本创作", "把对白、动作和停顿写进 45 秒时间轴。"],
+  ["02", "人物选角", "对比四位角色的候选形象，确认主角搭配。"],
+  ["03", "角色设定", "用多角度参考图固定五官、发型与服装。"],
+  ["04", "场景设定", "从四个机位确认吧台、入口和人物动线。"],
+  ["05", "分镜设计", "用 11 个关键画面安排视线与反应镜头。"],
+  ["06", "生成前审核", "核对画外音、人物站位和酒杯的连续性。"],
+  ["07", "镜头复审", "拆开道谢与回应，检查对话停顿和表情。"],
+  ["11", "成片截帧", "检查双语字幕与表演节奏。"],
+];
+const innStages = [
+  ["08", "人物选角", "比较两位角色的造型与表情。"],
+  ["09", "客栈设定", "对比三种客栈空间与光线。"],
+  ["10", "走位复审", "逐镜核对人物位置和动作衔接。"],
+];
+
+const shotPairs = [
+  [1, "酒会搭讪", "0.5"],
+  [4, "假扮情侣解围", "13"],
+  [10, "默契回应", "39.5"],
+];
+
+const skillSteps = [
+  ["创意统筹", "DIRECTING", "先定故事的转折，再分配镜头", "45 秒竖屏短剧，四位角色，一个酒会场景。", "把解围、道谢、邀约拆成三个节拍，最后用男主的反应收尾。", "全片 11 镜时间表", "05", "director", "创作流程导演"],
+  ["剧本创作", "WRITING", "让同一句称呼有两层意思", "陌生人假扮情侣，替对方解围。", "先让 Ethan 用 honey 化解尴尬，再让 Emma 在结尾用同一个称呼接住玩笑。", "对白与动作执行稿", "01", "comedy", "喜剧剧本风格"],
+  ["视觉风格", "ART DIRECTION", "让人物从暖色背景里显出来", "夜晚的波士顿私人酒会，轻松、亲密。", "用琥珀色灯光和胡桃木墙板定下色调，保留深色礼服的轮廓，让远处宾客虚化。", "成片色调参考", "11", "film-style", "影片风格"],
+  ["人物选角", "CASTING", "把两位主角放在一起看", "四位角色的人物小传、年龄与造型方向。", "每个角色先看三位候选人，再对照两位主角的合照，判断气质和年龄感是否合拍。", "四组候选人与主角配对", "02"],
+  ["角色设定", "CHARACTER", "换了角度，仍能认出同一个人", "确认的选角照片与服装描述。", "为每位演员整理正面、侧面、背面和面部特写。反打镜头沿用同一套发型和服装参考。", "四位角色的多视图", "03", "character", "角色设定"],
+  ["场景设计", "LOCATION", "先把人物进出场的路线走通", "吧台、双开门、壁炉与后厅的位置关系。", "从整体空间、吧台近景、反向视角和入场通道检查动线，确定 Ethan 从哪里走到 Emma 身边。", "酒会空间的四个视角", "04", "scene", "场景设定"],
+  ["分镜设计", "STORYBOARD", "让观众看清谁在替谁解围", "带时间码的剧本、角色参考与场景图。", "第 4 镜把三人放进同一画面，第 5 镜切到 Emma 的反应，让她从迟疑到会意的变化有时间发生。", "11 镜分镜表", "05", "storyboard", "分镜故事板"],
+  ["生成复审", "REVIEW", "把一句道谢拆成两个反应镜头", "生成片段、原始分镜与对白时间点。", "在第 8 镜分别检查 Emma 道谢和 Ethan 回应时的口型、视线与停顿，再看下一镜的邀约能否自然接上。", "V1.3 局部复审", "07"],
+];
+
+function SkillExplorer({ open }) {
+  const [index, select] = useState(0);
+  const [rules, showRules] = useState(false);
+  const section = useRef(null);
+  const [name, tag, headline, input, action, result, id, rule, ruleName] = skillSteps[index];
+  const title = rules ? ruleName + " · Skill 规则" : result;
+  const file = rules ? "skill-" + rule : id;
+  useEffect(() => {
+    if (location.hash === "#skills") {
+      const panel = section.current.closest(".workflow-panel");
+      panel.scrollTop = section.current.offsetTop;
+    }
+  }, []);
+  return <section className="skill-lab" ref={section} aria-label="创作 Skill 拆解">
+    <span>CREATIVE SKILLS　 /　 JUST PRETEND</span>
+    <h4>AI 短剧创作工作流</h4>
+    <p>选择制作环节，查看创作判断、项目产出和对应的 Skill 规则。</p>
+    <div className="skill-route">
+      {skillSteps.map(([label], i) => (
+        <button key={label} aria-pressed={index === i} onClick={() => { select(i); showRules(false); }}>
+          <small>0{i+1}</small>{label}
+        </button>
+      ))}
+    </div>
+    <div className="skill-detail" aria-live="polite">
+      <div>
+        <span>0{index+1}　/　{tag}</span>
+        <h5>{headline}</h5>
+        <dl>
+          <dt>输入</dt><dd>{input}</dd>
+          <dt>执行</dt><dd>{action}</dd>
+          <dt>输出</dt><dd>{result}</dd>
+        </dl>
+      </div>
+      <div className="skill-evidence">
+        <div>
+          <button aria-pressed={!rules} onClick={() => showRules(false)}>项目产出</button>
+          {rule && <button aria-pressed={rules} onClick={() => showRules(true)}>Skill 规则</button>}
+        </div>
+        <button className="skill-proof" onClick={() => open(file, title)}>
+          <img key={file} src={filmImage(file)} loading="lazy" alt={title}/>
+          <span>{title}<ArrowUpRight size={17}/></span>
+        </button>
+      </div>
+    </div>
+  </section>;
+}
+
+function filmImage(id) {
+  return id.startsWith("skill-") ? "/portfolio/workflow/" + id + ".png" : filmRoot + id + ".jpg";
+}
+
+function FilmWorkflow() {
+  const viewer = useRef(null);
+  const [media, setMedia] = useState(null);
+  function open(id, title) {
+    setMedia({ id, title });
+    viewer.current.showModal();
+    viewer.current.scrollTop = 0;
+  }
+  function gallery(items) {
+    return <div className="film-grid">{items.map(([id, title, caption]) => (
+      <button key={id} onClick={() => open(id, title)}>
+        <img loading="lazy" src={filmRoot + id + ".jpg"} alt="" />
+        <b>{title}<ArrowUpRight size={16}/></b>
+        <small>{caption}</small>
+      </button>
+    ))}</div>;
+  }
+  return <section className="film-story">
+    <div className="film-heading">
+      <div><span>AI 短剧制作实录　 /　 EP 01</span>
+        <h4>Just Pretend</h4>
+        <p>一场假扮情侣的解围戏。用 11 个镜头，拍出从尴尬到默契的 45 秒。</p>
+      </div>
+      <button onClick={() => open("video", "Just Pretend · EP01")}><Play size={15} fill="currentColor"/>播放双语成片</button>
+    </div>
+    <h5>分镜与成片对照</h5>
+    <div className="shot-pairs">
+      {shotPairs.map(([num, scene, time]) => (
+        <section key={num}>
+          <h6>第 {num} 镜 · {scene}</h6>
+          <div>
+            {["plan", "still"].map((kind) => {
+              const label = kind === "plan" ? "分镜设计" : "成片第 " + time + " 秒";
+              const file = kind + "-" + num;
+              return <button key={kind} onClick={() => open(file, scene + " · " + label)}>
+                <img src={filmRoot + file + ".jpg"} alt={scene} />
+                {label}
+              </button>;
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+    <h5>从剧本到成片 <small>点击图片查看细节</small></h5>
+    {gallery(stages)}
+    <details>
+      <summary>一蚊难倒英雄汉　·　古装短片制作过程</summary>
+      {gallery(innStages)}
+    </details>
+    <SkillExplorer open={open} />
+    <dialog className="film-viewer" ref={viewer} onClose={() => setMedia(null)}
+      aria-label={media?.title} onClick={e => { if (e.target === viewer.current) viewer.current.close(); }}>
+      <header>{media?.title}<button onClick={() => viewer.current.close()} aria-label="关闭预览"><X/></button></header>
+      {media?.id === "video" ? <video src={filmRoot + "ep01.mp4"} controls autoPlay playsInline /> :
+        media && <div><img className={/^(plan|still)-/.test(media.id) ? "shot-large" : ""} key={media.id} src={filmImage(media.id)} alt={media.title}/></div>}
+    </dialog>
+  </section>;
+}
+
 function App() {
   const [activeVideo, setActiveVideo] = useState(null);
   const [activeCategory, setActiveCategory] = useState(null);
-  const [activeWork, setActiveWork] = useState(null);
+  const [activeWork, setActiveWork] = useState(() => visualWorks.find(work => work.id === (location.hash === "#skills" ? "workflow" : location.hash.slice(1))) ?? null);
   const [activeImage, setActiveImage] = useState(null);
   const [isNavFloating, setIsNavFloating] = useState(false);
   const [railProgress, setRailProgress] = useState(0);
@@ -1027,7 +1038,7 @@ function App() {
           <div className="group-heading group-heading-secondary">
             <span>02</span>
             <h3>项目能力入口</h3>
-            <p>展示工作流搭建、AI项目落地、数字人推进和视觉资产设计等更深层能力。</p>
+            <p>展示工作流搭建、AI项目落地、数字人制作与交付和视觉资产设计等更深层能力。</p>
           </div>
           <div className="visual-grid">
             {visualWorks.map((work, index) => (
@@ -1171,175 +1182,11 @@ function App() {
               <div className="case-head">
                 <span>AI WORKFLOW</span>
                 <h3>AIGC工作流搭建</h3>
-                <p>从图像生成、影片制片协同、提示词规范到交付复盘，展示我如何把AI能力整理成可复用、可协同、可规模化的生产体系。</p>
               </div>
-              <div className="case-list">
-                {workflowCases.map((item) => (
-                  <article className={`case-card workflow-card${item.textMode ? " workflow-card-text" : ""}`} key={item.title}>
-                    <div className="case-copy">
-                      <span>{item.tag}</span>
-                      <h4>{item.title}</h4>
-                      <p>{item.overview}</p>
-                      <strong>{item.role}</strong>
-                      {item.evidence && (
-                        <div className="workflow-evidence-copy">
-                          <p>{item.evidenceTitle}</p>
-                          <div>
-                            {item.evidence.map((evidence) => (
-                              <section key={evidence.label}>
-                                <b>{evidence.label}</b>
-                                <small>{evidence.text}</small>
-                              </section>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                      <div className="case-stats">
-                        {item.stats.map((stat) => (
-                          <em key={stat}>{stat}</em>
-                        ))}
-                      </div>
-                    </div>
-                    {item.images ? (
-                      <div className="workflow-gallery">
-                        {item.images.map((src) => (
-                          <img key={src} src={src} alt={`${item.title} 展示图`} loading="eager" />
-                        ))}
-                      </div>
-                    ) : item.textMode === "tags" ? (
-                      <div className="workflow-system-card">
-                        {item.blocks.map((block) => (
-                          <section key={block.title}>
-                            <h5>{block.title}</h5>
-                            <div>
-                              {block.items.map((label) => (
-                                <span key={label}>{label}</span>
-                              ))}
-                            </div>
-                          </section>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="workflow-steps" aria-label={`${item.title} 流程`}>
-                        {item.steps.map((step, index) => (
-                          <span key={step} data-index={String(index + 1).padStart(2, "0")}>
-                            {step}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </article>
-                ))}
-              </div>
-            </div>
-          ) : activeWork.id === "cases" ? (
-            <div className="case-panel">
-              <button className="modal-close" onClick={() => setActiveWork(null)} aria-label="关闭">
-                <X size={22} />
-              </button>
-              <div className="case-head">
-                <span>PROJECT CASES</span>
-                <h3>AI项目落地案例</h3>
-                <p>重点展示我在AI项目中承担的落地推进、业务沟通、供应商管理、质量把控和交付验收能力。</p>
-              </div>
-              <div className="case-list">
-                {projectCases.map((item) => (
-                  <article className={`case-card${!item.image && !item.videos ? " is-full" : ""}`} key={item.title}>
-                    <div className="case-copy">
-                      <span>{item.tag}</span>
-                      <h4>{item.title}</h4>
-                      <p>{item.overview}</p>
-                      <p>{item.goal}</p>
-                      <strong>{item.role}</strong>
-                      <div className="case-stats">
-                        {item.stats.map((stat) => (
-                          <em key={stat}>{stat}</em>
-                        ))}
-                      </div>
-                    </div>
-                    {item.image && <img src={item.image} alt={`${item.title} 项目设备`} loading="eager" />}
-                    {item.videos && (
-                      <div className="case-videos">
-                        {item.videos.map((video, index) => (
-                          <video
-                            key={video.src}
-                            src={video.src}
-                            poster={video.poster}
-                            controls
-                            preload="metadata"
-                            playsInline
-                            aria-label={`AI内容生产平台展示视频 ${index + 1}`}
-                          />
-                        ))}
-                      </div>
-                    )}
-                  </article>
-                ))}
-              </div>
-            </div>
-          ) : activeWork.id === "digital-human" ? (
-            <div className="case-panel digital-human-panel">
-              <button className="modal-close" onClick={() => setActiveWork(null)} aria-label="关闭">
-                <X size={22} />
-              </button>
-              <div className="case-head digital-human-head">
-                <span>DIGITAL HUMAN</span>
-                <h3>数字人项目推进</h3>
-                <p>
-                  负责公司数字人相关内容的制作推进与资产沉淀，覆盖大会数字主持人、品牌传播数字人及全息数字人模块。从数字人形象选择、声音匹配、AI视频生成、动作训练到后期合成，推进数字人内容从单次交付走向可复用资产体系。
-                </p>
-                <div className="case-stats digital-human-tags">
-                  {activeWork.points.map((point) => (
-                    <em key={point}>{point}</em>
-                  ))}
-                </div>
-              </div>
-              <div className="case-list digital-human-list">
-                {digitalHumanCases.map((item) => (
-                  <article className="digital-human-card" key={item.title}>
-                    <span>{item.tag}</span>
-                    <h4>{item.title}</h4>
-                    <p>{item.overview}</p>
-                    <strong>{item.role}</strong>
-                    <div className="case-stats">
-                      {item.stats.map((stat) => (
-                        <em key={stat}>{stat}</em>
-                      ))}
-                    </div>
-                    {item.media && (
-                      <div className="digital-human-media">
-                        <p>{item.mediaTitle}</p>
-                        <div className="digital-human-gallery">
-                          {item.media.map((media) => (
-                            <figure className={media.wide ? "is-wide" : ""} key={media.src}>
-                              <img src={media.src} alt={`${item.title} - ${media.label}`} loading="eager" />
-                              <figcaption>{media.label}</figcaption>
-                            </figure>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </article>
-                ))}
-              </div>
+              <FilmWorkflow />
             </div>
           ) : (
-            <div className="detail-panel">
-              <button className="modal-close" onClick={() => setActiveWork(null)} aria-label="关闭">
-                <X size={22} />
-              </button>
-              <img src={activeWork.image} alt={activeWork.title} />
-              <div className="detail-copy">
-                <span>{activeWork.tag}</span>
-                <h3>{activeWork.title}</h3>
-                <p>{activeWork.detail}</p>
-                <ul>
-                  {activeWork.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            <ProjectShowcase work={activeWork} close={() => setActiveWork(null)} />
           )}
         </div>
       )}
