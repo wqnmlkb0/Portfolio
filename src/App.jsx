@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Mail, MousePointer2, Phone, Play, X } from "lucide-react";
+import { ArrowUpRight, Download, Mail, MousePointer2, Phone, Play, X } from "lucide-react";
 import BorderGlow from "./components/BorderGlow";
 import SpecularButton from "./components/SpecularButton";
 
@@ -80,7 +80,7 @@ const videoTitleMap = {
     "AIGC品牌短片",
     "波司登",
     "冰洁",
-    "哈尔滨啤酒",
+    "波司登户外系列",
     "杨国福麻辣烫",
     "波司登",
     "美的",
@@ -122,7 +122,7 @@ function buildVideos(prefix, count, group, titlePrefix, coverPrefix = prefix) {
       category: categoryMeta[group].label,
       group,
       src: `/portfolio/videos/${prefix}${index}.mp4`,
-      cover: `/portfolio/covers/${coverPrefix}${index}.${coverExt}`,
+      cover: id === "ai-4" ? "/portfolio/covers/ai4-outdoor.jpg" : `/portfolio/covers/${coverPrefix}${index}.${coverExt}`,
       desc: categoryMeta[group].desc,
       tone: categoryMeta[group].tone,
     };
@@ -134,6 +134,17 @@ const videos = [
   ...buildVideos("ai", videoTitleMap.ai.length, "social", "AIGC Social Film"),
   ...buildVideos("game", 9, "game", "Game Campaign"),
 ];
+
+const featuredVideos = [
+  "ai-14", "animation-1", "ai-10", "ai-15", "ai-4",
+  "ai-8", "animation-8", "ai-18", "ai-17",
+].map(id => videos.find(video => video.id === id));
+
+function ResumeLink({ className }) {
+  return <a className={className} href="/portfolio/常君龙_AI视觉内容专家.pdf" download="常君龙_AI视觉内容专家.pdf">
+    <Download size={17} aria-hidden="true" />下载简历
+  </a>;
+}
 
 const visualCategoryWorks = [
   {
@@ -229,7 +240,7 @@ function ProjectShowcase({ work, close }) {
       setPhoto({src, label});
       zoom.current.showModal();
     }}>
-      <img src={src} alt={label} />
+      <img src={src} alt={label} loading="lazy" />
       <span>{label} <ArrowUpRight size={15}/></span>
     </button>;
   }
@@ -317,32 +328,68 @@ function scrollToSection(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 }
 
-function VideoThumb({ video, index, onOpen, compact = false, clone = false }) {
-  const videoRef = useRef(null);
-  const isPriorityImage = !clone && (compact || index < 6);
-  const shouldPrimePreview = !clone && !compact && index < 4;
+function thumbnail(src, size = 480) {
+  const name = src.split("/").pop().split(".")[0];
+  return `/portfolio/preview/${name}-${size}.webp`;
+}
 
-  const preview = () => {
-    const node = videoRef.current;
-    if (!node) return;
-    if (node.readyState < 2) {
-      node.load();
+function Cover({ src, alt, priority = false }) {
+  return <img src={thumbnail(src)} alt={alt}
+    srcSet={`${thumbnail(src)} 480w, ${thumbnail(src, 840)} 840w`}
+    sizes="(max-width: 640px) 80vw, 420px"
+    decoding="async" loading={priority ? "eager" : "lazy"} />;
+}
+
+function HeroBackdrop({ paused }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [mobile] = useState(() => matchMedia("(max-width: 700px)").matches);
+  const base = mobile ? "/portfolio/preview/mobile" : "/portfolio/preview/desktop";
+  useEffect(() => {
+    if (navigator.connection?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    const node = ref.current;
+    if (!visible || paused) {
+      node.pause();
+      return;
     }
-    node.currentTime = 0;
-    node.play().catch(() => {});
-  };
+    const timer = setTimeout(() => {
+      if (!node.hasAttribute("src")) node.src = base + ".mp4";
+      node.play().catch(() => {});
+    }, 450);
+    return () => clearTimeout(timer);
+  }, [visible, paused, base]);
+  return <>
+    <img className="hero-video" src={base + ".webp"} alt="" fetchPriority="high" />
+    <video ref={ref} className="hero-video" muted loop playsInline aria-hidden="true"
+      style={{opacity: ready ? 0.8 : 0, transition: "opacity 300ms"}}
+      onPlaying={() => setReady(true)} />
+  </>;
+}
 
+function VideoThumb({ video, index, onOpen, compact = false, clone = false }) {
+  const timer = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const preview = (event) => {
+    if (event.pointerType !== "mouse" || navigator.connection?.saveData ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    timer.current = setTimeout(() => setPlaying(true), 320);
+  };
   const stop = () => {
-    const node = videoRef.current;
-    if (!node) return;
-    node.pause();
-    node.currentTime = 0;
+    clearTimeout(timer.current);
+    setPlaying(false);
   };
 
   return (
     <button
       className={`video-card${compact ? " is-compact" : ""}`}
-      onClick={() => onOpen(video)}
+      onClick={() => { stop(); onOpen(video); }}
       onPointerEnter={preview}
       onPointerLeave={stop}
       tabIndex={clone ? -1 : 0}
@@ -350,26 +397,14 @@ function VideoThumb({ video, index, onOpen, compact = false, clone = false }) {
       aria-label={`${video.title}，${video.category}，点击播放`}
       style={{ "--tone": video.tone }}
     >
-      <img
-        src={video.cover}
-        alt={`${video.title} 封面`}
-        loading={isPriorityImage ? "eager" : "lazy"}
-        decoding="async"
-        fetchPriority={isPriorityImage ? "high" : "low"}
-      />
-      <video
-        ref={videoRef}
-        src={video.src}
-        muted
-        loop
-        playsInline
-        preload={shouldPrimePreview ? "metadata" : "none"}
-        poster={video.cover}
-      />
+      <Cover src={video.cover} alt={video.title + " 封面"} priority={!clone && index < 3} />
+      {playing && <video src={video.src} muted loop playsInline autoPlay
+        poster={thumbnail(video.cover)} onError={stop} />}
       <span className="video-index">{String(index + 1).padStart(2, "0")}</span>
       <span className="video-play">
         <Play size={16} fill="currentColor" />
       </span>
+      {!compact && <strong>{video.title.replace("（工作流）", "")}</strong>}
       <em>{video.category}</em>
     </button>
   );
@@ -535,9 +570,11 @@ function App() {
   const railTrackRef = useRef(null);
   const railSliderRef = useRef(null);
   const railProgressRef = useRef(0);
+  const railStart = useRef(null);
   const isRailAutoScrollRef = useRef(false);
   const appRootRef = useRef(null);
-  const heroVideo = videos.find((video) => video.id === "animation-1") ?? videos[0];
+  const modalOpen = Boolean(activeVideo || activeImage || activeCategory || activeWork);
+
   const categoryVideos = activeCategory ? videos.filter((video) => video.group === activeCategory) : [];
   const activeCategoryIsVisual = activeCategory === "visual";
 
@@ -646,7 +683,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (isRailManual || isRailHovered || !isRailVisible || !isDocumentVisible) {
+    if (modalOpen || matchMedia("(prefers-reduced-motion: reduce)").matches || isRailManual || isRailHovered || !isRailVisible || !isDocumentVisible) {
       return undefined;
     }
 
@@ -656,9 +693,12 @@ function App() {
     const speed = 100 / (isMobileRail ? 64 : 96);
 
     const moveRail = (time) => {
+      railStart.current ??= time;
       const delta = (time - lastTime) / 1000;
       lastTime = time;
-      setRailPosition(railProgressRef.current + delta * speed);
+      if (time - railStart.current > 3000) {
+        setRailPosition(railProgressRef.current + delta * speed);
+      }
       frameId = window.requestAnimationFrame(moveRail);
     };
 
@@ -667,7 +707,7 @@ function App() {
     return () => {
       window.cancelAnimationFrame(frameId);
     };
-  }, [isRailManual, isRailHovered, isRailVisible, isDocumentVisible]);
+  }, [modalOpen, isRailManual, isRailHovered, isRailVisible, isDocumentVisible]);
 
   useEffect(() => {
     const rail = railElementRef.current;
@@ -715,64 +755,9 @@ function App() {
     const ctx = gsap.context(() => {
       const smooth = "power4.out";
       const cinematic = "expo.out";
-      const railCards = ".video-rail .video-rail-sequence:first-child .video-card";
-
-      gsap.set(".hero-nav", { y: -36, opacity: 0 });
-      gsap.set(".hero-video", { scale: 1.12, filter: "brightness(0.62) saturate(0.72)" });
-      gsap.set(".hero .eyebrow", { yPercent: 130, opacity: 0 });
-      gsap.set(".hero-title-char", {
-        yPercent: 118,
-        scaleY: 0.42,
-        opacity: 0,
-        transformOrigin: "50% 100%",
-      });
-      gsap.set(".hero-center p:not(.eyebrow)", { y: 30, opacity: 0, clipPath: "inset(0 0 100% 0)" });
-      gsap.set(".hero-actions", { y: 28, opacity: 0 });
-      gsap.set(".video-rail-wrap", { y: 72, opacity: 0, scale: 0.985 });
-      gsap.set(railCards, { y: 42, opacity: 0, scale: 0.965 });
-
-      const opening = gsap.timeline({ defaults: { ease: cinematic } });
-      opening
-        .to(".hero-video", {
-          scale: 1,
-          filter: "brightness(0.86) saturate(0.9)",
-          duration: 2.2,
-        })
-        .to(".hero-nav", { y: 0, opacity: 1, duration: 1.05 }, 0.12)
-        .to(".hero .eyebrow", { yPercent: 0, opacity: 1, duration: 1 }, 0.32)
-        .to(
-          ".hero-title-char",
-          {
-            yPercent: 0,
-            scaleY: 1,
-            opacity: 1,
-            duration: 1.28,
-            stagger: 0.055,
-          },
-          0.48,
-        )
-        .to(
-          ".hero-center p:not(.eyebrow)",
-          { y: 0, opacity: 1, clipPath: "inset(0 0 0% 0)", duration: 1.05 },
-          0.92,
-        )
-        .to(".hero-actions", { y: 0, opacity: 1, duration: 0.9 }, 1.08)
-        .to(
-          ".video-rail-wrap",
-          { y: 0, opacity: 1, scale: 1, duration: 1.18 },
-          1.24,
-        )
-        .to(
-          railCards,
-          {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.95,
-            stagger: { each: 0.035, from: "start" },
-          },
-          1.48,
-        );
+      gsap.from(".hero-title-char", { yPercent: 4, duration: 0.48, stagger: 0.04, ease: smooth });
+      gsap.from(".video-rail-wrap", { y: 18, duration: 0.7, ease: cinematic });
+      if (window.matchMedia("(max-width: 760px)").matches) return;
 
       gsap.utils.toArray(".section-heading").forEach((heading) => {
         const eyebrow = heading.querySelector(".eyebrow");
@@ -889,15 +874,7 @@ function App() {
   return (
     <main ref={appRootRef}>
       <section className="hero section-full" id="top">
-        <video
-          className="hero-video"
-          src={heroVideo.src}
-          poster={heroVideo.cover}
-          muted
-          autoPlay
-          loop
-          playsInline
-        />
+        <HeroBackdrop paused={!isDocumentVisible || modalOpen} />
         <div className="hero-overlay" />
 
         <header className={`hero-nav${isNavFloating ? " is-floating" : ""}`} aria-label="主导航">
@@ -911,14 +888,14 @@ function App() {
               </button>
             ))}
           </nav>
-          <button className="nav-cta" onClick={() => scrollToSection("contact")}>
+          <button aria-label="联系合作" className="nav-cta" onClick={() => scrollToSection("contact")}>
             <span>联系合作</span>
             <ArrowUpRight size={16} />
           </button>
         </header>
 
         <div className="hero-center">
-          <p className="eyebrow">AI VISUAL / 3D MOTION / COMMERCIAL SHOWREEL</p>
+          <p className="eyebrow"><b>{profile.name}</b> AI 视觉导演 · 3D 动态设计师</p>
           <h1 className="hero-title" aria-label="画面先开口">
             {"画面先开口".split("").map((char, index) => (
               <span className="hero-title-mask" aria-hidden="true" key={`${char}-${index}`}>
@@ -926,30 +903,28 @@ function App() {
               </span>
             ))}
           </h1>
-          <p>先看作品，再了解项目能力。</p>
+          <p>从广告创意、分镜到成片，也负责企业 AI 项目的落地。</p>
           <div className="hero-actions">
-            <button className="primary-action" onClick={() => scrollToSection("categories")}>
-              浏览全部视频
+            <button className="primary-action" onClick={() => scrollToSection("showreel")}>
+              <Play size={15} fill="currentColor" />浏览精选作品
             </button>
-            <button className="ghost-action" onClick={() => setActiveVideo(heroVideo)}>
-              <Play size={15} fill="currentColor" />
-              播放首支作品
-            </button>
+            <button className="ghost-action" onClick={() => scrollToSection("projects")}>查看项目能力</button>
+            <ResumeLink className="resume-link" />
           </div>
         </div>
 
         <div id="showreel" className="video-rail-wrap">
           <div className="rail-heading">
             <div>
-              <span>Selected Videos</span>
-              <small>AIGC影像、商业广告与游戏买量素材的动态作品集合</small>
+              <span>精选作品　/　{featuredVideos.length} 支</span>
+              <small>品牌广告 · 3D 动画 · AI 短剧</small>
             </div>
-            <strong className="rail-count">{videos.length} WORKS</strong>
+            <button className="see-all" onClick={() => scrollToSection("categories")}>全部 {videos.length} 支视频 <ArrowUpRight size={16}/></button>
           </div>
           <div
             ref={railElementRef}
             className={`video-rail${isRailManual ? " is-manual" : ""}`}
-            aria-label="全部视频作品自动循环列表"
+            aria-label="精选视频作品自动循环列表"
             style={{ "--rail-offset": `${railProgress / 2}%` }}
             onMouseEnter={() => {
               if (canPauseRailOnHover()) setIsRailHovered(true);
@@ -960,12 +935,12 @@ function App() {
           >
             <div className="video-rail-track" ref={railTrackRef}>
               <div className="video-rail-sequence">
-                {videos.map((video, index) => (
+                {featuredVideos.map((video, index) => (
                   <VideoThumb key={video.id} video={video} index={index} onOpen={setActiveVideo} />
                 ))}
               </div>
               <div className="video-rail-sequence" aria-hidden="true">
-                {videos.map((video, index) => (
+                {featuredVideos.map((video, index) => (
                   <VideoThumb
                     key={`${video.id}-clone`}
                     video={video}
@@ -985,7 +960,7 @@ function App() {
               min="0"
               max="100"
               defaultValue={railProgress}
-              aria-label="拖动浏览全部视频作品"
+              aria-label="拖动浏览精选视频作品"
               onPointerDown={() => setIsRailManual(true)}
               onPointerUp={releaseRailControl}
               onPointerCancel={releaseRailControl}
@@ -998,6 +973,13 @@ function App() {
         </div>
       </section>
 
+      <section className="outcomes section-inner" aria-label="项目成果">
+        <button onClick={() => setActiveWork(visualWorks[1])}><strong>30<small> 倍</small></strong>洗唛质检效率<ArrowUpRight /></button>
+        <button onClick={() => setActiveWork(visualWorks[1])}><strong>4<small> 条</small></strong>质检产线稳定运行<ArrowUpRight /></button>
+        <button onClick={() => setActiveWork(visualWorks[0])}><strong>{skillSteps.length}<small> 个环节</small></strong>AI 短剧制作流程<ArrowUpRight /></button>
+        <button onClick={() => scrollToSection("categories")}><strong>{videos.length}<small> 支</small></strong>视频作品<ArrowUpRight /></button>
+      </section>
+
       <section id="categories" className="categories section-pad">
         <div className="section-inner">
           <div className="section-heading categories-heading">
@@ -1006,8 +988,8 @@ function App() {
           </div>
           <div className="group-heading">
             <span>01</span>
-            <h3>广告作品分类</h3>
-            <p>按能力方向快速进入视频作品，方便招聘方或甲方直接查看对应类型。</p>
+            <h3>全部作品</h3>
+            <p>按类别浏览视频与平面作品。</p>
           </div>
           <div className="category-grid">
             {Object.entries(categoryMeta).map(([key, category], index) => (
@@ -1035,10 +1017,10 @@ function App() {
               </BorderGlow>
             ))}
           </div>
-          <div className="group-heading group-heading-secondary">
+          <div id="projects" className="group-heading group-heading-secondary">
             <span>02</span>
-            <h3>项目能力入口</h3>
-            <p>展示工作流搭建、AI项目落地、数字人制作与交付和视觉资产设计等更深层能力。</p>
+            <h3>项目能力</h3>
+            <p>从短剧制作到供应链质检，查看我的职责、制作过程与交付成果。</p>
           </div>
           <div className="visual-grid">
             {visualWorks.map((work, index) => (
@@ -1053,7 +1035,7 @@ function App() {
                 onClick={() => setActiveWork(work)}
                 aria-label={`查看${work.title}`}
               >
-                <img src={work.image} alt={work.title} />
+                <Cover src={work.image} alt={work.title} />
                 <span>{work.tag}</span>
                 <div className="visual-card-copy">
                   <h3>{work.title}</h3>
@@ -1073,7 +1055,7 @@ function App() {
       <footer id="contact" className="contact section-full">
         <div className="section-inner contact-inner">
           <p className="eyebrow">CONTACT</p>
-          <h2>如果作品方向匹配，可以继续聊项目</h2>
+          <h2>聊聊你的项目</h2>
           <div className="contact-links">
             <a href={`mailto:${profile.email}`}>
               <Mail size={20} />
@@ -1083,9 +1065,10 @@ function App() {
               <Phone size={20} />
               {profile.phone}
             </a>
+            <ResumeLink />
             <a href="#top">
               <MousePointer2 size={20} />
-              Back to top
+              回到顶部
             </a>
           </div>
           <p className="footer-note">
@@ -1102,7 +1085,7 @@ function App() {
               <X size={22} />
             </button>
             <div className="modal-player">
-              <video src={activeVideo.src} poster={activeVideo.cover} controls autoPlay playsInline />
+              <video src={activeVideo.src} poster={thumbnail(activeVideo.cover, 840)} controls autoPlay playsInline />
             </div>
             <div className="modal-info">
               <span>{activeVideo.category}</span>
@@ -1129,7 +1112,7 @@ function App() {
               <div className="collection-grid image-collection-grid">
                 {visualCategoryWorks.map((item) => (
                   <button className="image-work-card" key={item.image} onClick={() => setActiveImage(item)}>
-                    <img src={item.image} alt={item.title} loading="eager" />
+                    <Cover src={item.image} alt={item.title} />
                     <span>{item.type}</span>
                     <strong>{item.title}</strong>
                   </button>

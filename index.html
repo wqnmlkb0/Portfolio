@@ -5,9 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="常君龙 AI主视觉 / 3D动画师个人作品集官网" />
     <title>常君龙 | AI Visual & 3D Motion Portfolio</title>
+    <link rel="preload" as="image" href="/portfolio/preview/mobile.webp" media="(max-width: 700px)" />
+    <link rel="preload" as="image" href="/portfolio/preview/desktop.webp" media="(min-width: 701px)" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="hero section-full" aria-hidden="true">
+        <picture style="display:contents">
+          <source media="(max-width: 700px)" srcset="/portfolio/preview/mobile.webp" />
+          <img class="hero-video" style="z-index:-3;opacity:.72" src="/portfolio/preview/desktop.webp" alt="" fetchpriority="high" />
+        </picture>
+        <div class="hero-overlay"></div>
+        <div class="hero-nav"><span class="brand">CJL</span></div>
+        <div class="hero-center">
+          <p class="eyebrow"><b>常君龙</b> AI 视觉导演 · 3D 动态设计师</p>
+          <h1 class="hero-title"><span class="hero-title-mask">画</span><span class="hero-title-mask">面</span><span class="hero-title-mask">先</span><span class="hero-title-mask">开</span><span class="hero-title-mask">口</span></h1>
+          <p>从广告创意、分镜到成片，也负责企业 AI 项目的落地。</p>
+        </div>
+        <div style="min-height:45vh"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

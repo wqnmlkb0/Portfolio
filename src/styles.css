@@ -2426,3 +2426,48 @@ h2 {
  .showcase p { font-size:14px }
  .pose-strip { gap:6px }
 }
+
+.hero-center .eyebrow { display:flex; align-items:center; gap:16px; font-size:15px; text-transform:none }
+.hero-center .eyebrow b { font-size:24px; color:white; padding-right:16px; border-right:1px solid #ffffff52; line-height:1.1 }
+.hero-center p:not(.eyebrow) { max-width:32em; text-wrap:balance }
+.resume-link,.see-all { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; font-weight:700; font-size:15px; background:none; padding:0 10px }
+.resume-link:hover,.see-all { color:var(--lime) }
+.see-all:hover { color:white }
+.video-rail .video-card strong { font-size:clamp(16px,1.35vw,22px); text-shadow:0 1px 8px #000a }
+.outcomes { display:grid; grid-template-columns:repeat(4,1fr); background:linear-gradient(110deg,#122129,#0e141b 60%,#141b13); border:1px solid var(--line); border-radius:20px; margin-top:36px; overflow:hidden }
+.outcomes button { position:relative; padding:clamp(22px,3vw,52px); text-align:left; background:none; color:#b9c4cc; line-height:1.6; transition:background .2s }
+.outcomes button+button { border-left:1px solid var(--line) }
+.outcomes button:hover,.outcomes button:focus-visible { background:#ffffff09;color:white }
+.outcomes strong { display:block; font:700 clamp(36px,4vw,66px)/1.16 Arial,sans-serif; color:var(--cyan); margin-bottom:10px }
+.outcomes button:nth-child(n+3) strong { color:var(--lime) }
+.outcomes small { font:600 15px "Microsoft YaHei",sans-serif }
+.outcomes svg { position:absolute; right:18px; top:18px; width:18px }
+.hero:has(.hero-nav.is-floating)::after { content:""; grid-row:1; height:70px }
+@media(max-width:900px) {
+ .hero:has(.hero-nav.is-floating)::after { height:64px }
+}
+#showreel,#projects { scroll-margin-top:14px }
+#categories { padding-top:clamp(58px,6vw,105px) }
+@media(max-width:800px){
+ .outcomes { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:20px }
+ .outcomes button { padding:20px 14px; font-size:13px }
+ .outcomes button:nth-child(3){ border-left:none }
+ .outcomes button:nth-child(n+3){ border-top:1px solid var(--line) }
+ .outcomes small { font-size:12px }
+ .outcomes svg { width:14px; top:8px;right:8px }
+}
+@media(max-width:640px){
+ .hero-center .eyebrow { gap:10px; font-size:clamp(11px,3.25vw,14px) }
+ .hero-center .eyebrow b { font-size:20px; padding-right:10px; white-space:nowrap }
+ .hero-actions { grid-template-columns:1fr 1fr; gap:8px; margin-top:18px }
+ .hero-actions > * { padding:0 5px; min-height:44px; font-size:14px; gap:5px }
+ .resume-link { grid-column:span 2; justify-self:start }
+ .rail-heading { flex-direction:row; align-items:center }
+ .rail-heading span { font-size:15px }
+ .rail-heading small { display:none }
+ .see-all { font-size:12px; padding:0; gap:2px }
+ .video-rail .video-card strong { bottom:30px; left:12px }
+ .video-rail .video-card em { bottom:10px; left:12px; font-size:12px }
+ .video-rail .video-play { height:32px; width:32px; right:10px; top:10px }
+ .hero-center { padding-top:6vh; padding-bottom:3vh }
+}
